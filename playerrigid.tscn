@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://buywbs2762tm0"]
+
+[ext_resource type="Script" uid="uid://bl7bm4p34ee56" path="res://Movements2.cs" id="1_vhqyf"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cjxiv"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_cjxiv"]
+
+[node name="Node3D" type="RigidBody3D" unique_id=1707812520 node_paths=PackedStringArray("col")]
+script = ExtResource("1_vhqyf")
+col = NodePath("CollisionShape3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=13277621]
+mesh = SubResource("CapsuleMesh_cjxiv")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1326401110]
+shape = SubResource("CapsuleShape3D_cjxiv")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=684165650]
+transform = Transform3D(1, 0, 0, 0, 0.6191622, 0.7852632, 0, -0.7852632, 0.6191622, 0, 9.246307, 2.9600286)
+current = true
+
+[node name="RayCast3D2" type="RayCast3D" parent="." unique_id=352984172]
+enabled = false
+target_position = Vector3(0, 10, 0)
+debug_shape_custom_color = Color(0, 1, 0, 1)
+debug_shape_thickness = 5
+
+[node name="RayCast3D3" type="RayCast3D" parent="." unique_id=1084662264]
+enabled = false
+target_position = Vector3(10, 0, 0)
+debug_shape_custom_color = Color(1, 0, 0, 1)
+debug_shape_thickness = 5
+
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=2009021047]
+target_position = Vector3(0, 0, 10)
+debug_shape_custom_color = Color(0, 0, 1, 1)
+debug_shape_thickness = 5

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://0jpkdben81jh"]
+
+[ext_resource type="PackedScene" uid="uid://bydgq1bvyaibu" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://bb4fk5cvhk80y" path="res://cube.tscn" id="2_fj7yv"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_cjxiv"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cjxiv"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1iysx"]
+radius = 50.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_cjxiv"]
+
+[node name="Node3D" type="Node3D" unique_id=364368957]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1200618733]
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1162867817]
+shape = SubResource("WorldBoundaryShape3D_cjxiv")
+disabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=2069841584]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, 0, 0)
+mesh = SubResource("PlaneMesh_cjxiv")
+
+[node name="StaticBody3D2" type="StaticBody3D" parent="." unique_id=1733538004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -28.887486)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D2" unique_id=603448165]
+shape = SubResource("SphereShape3D_1iysx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D2" unique_id=1998444091]
+transform = Transform3D(100, 0, 0, 0, 100, 0, 0, 0, 100, 0, 0, 0)
+mesh = SubResource("SphereMesh_cjxiv")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=502451208]
+transform = Transform3D(1, 0, 0, 0, -0.76864785, 0.63967216, 0, -0.63967216, -0.76864785, 0, 13.615548, -28.952768)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=619811921]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.096154, 55.736214, -28.18878)
+
+[node name="Node3D" parent="." unique_id=2003177656 node_paths=PackedStringArray("sphere") instance=ExtResource("1_f3sb7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4107548, 56.543377, -26.858147)
+sphere = NodePath("../StaticBody3D2")
+
+[node name="RigidBody3D" parent="." unique_id=1541920363 node_paths=PackedStringArray("sphere") instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.14026, 45.166977, -12.963552)
+sphere = NodePath("../StaticBody3D2")
+
+[node name="RigidBody3D2" parent="." unique_id=901007988 node_paths=PackedStringArray("sphere") instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.02388, 41.926292, -46.893486)
+sphere = NodePath("../StaticBody3D2")
+
+[node name="RigidBody3D3" parent="." unique_id=1405429005 node_paths=PackedStringArray("sphere") instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.778803, 35.603886, 8.423508)
+sphere = NodePath("../StaticBody3D2")
+
+[node name="RigidBody3D4" parent="." unique_id=1890126017 node_paths=PackedStringArray("sphere") instance=ExtResource("2_fj7yv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.245403, 42.363358, -51.336037)
+sphere = NodePath("../StaticBody3D2")
+
+[editable path="Node3D"]

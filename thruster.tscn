@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://qevkus3xn86d"]
+
+[ext_resource type="Shader" uid="uid://bacik7t3i1s61" path="res://water.gdshader" id="1_hnbbr"]
+[ext_resource type="Shader" uid="uid://b0h55pduspcgo" path="res://thruster.gdshader" id="2_bda3k"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_5u36e"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_hjwsw"]
+noise = SubResource("FastNoiseLite_5u36e")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1iysx"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_cjxiv"]
+noise = SubResource("FastNoiseLite_1iysx")
+as_normal_map = true
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1iysx"]
+render_priority = 0
+shader = ExtResource("1_hnbbr")
+shader_parameter/height_scale = 0.5
+shader_parameter/noise = SubResource("NoiseTexture2D_hjwsw")
+shader_parameter/normalmap = SubResource("NoiseTexture2D_cjxiv")
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_cjxiv"]
+material = SubResource("ShaderMaterial_1iysx")
+subdivide_width = 32
+subdivide_depth = 32
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_etav5"]
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_lhpmy"]
+noise = SubResource("FastNoiseLite_etav5")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_forii"]
+render_priority = 0
+shader = ExtResource("2_bda3k")
+shader_parameter/model_height = 3.0
+shader_parameter/dissolve_start = 0.001
+shader_parameter/dissolve_length = 1.0
+shader_parameter/gradient_bias = 1.0
+shader_parameter/noise_speed = 1.0
+shader_parameter/noise_strength = 0.1
+shader_parameter/stretch_factor = 0.6
+shader_parameter/noise_texture = SubResource("NoiseTexture2D_lhpmy")
+shader_parameter/noise_direction = Vector2(0, 1)
+shader_parameter/power_factor = 1.0
+shader_parameter/_color = Color(0, 1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cjxiv"]
+material = SubResource("ShaderMaterial_forii")
+top_radius = 0.0
+cap_top = false
+cap_bottom = false
+
+[node name="Node3D" type="Node3D" unique_id=334486531]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=595763110]
+visible = false
+mesh = SubResource("PlaneMesh_cjxiv")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=127911337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.66844237, 0.6355526, -0.16742069)
+visible = false
+light_energy = 0.1
+light_indirect_energy = 0.0
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1634992748]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CylinderMesh_cjxiv")

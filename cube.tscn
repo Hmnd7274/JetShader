@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bb4fk5cvhk80y"]
+
+[ext_resource type="Script" uid="uid://bvthdd7xl3mxu" path="res://Object.cs" id="1_jbd7x"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1iysx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cjxiv"]
+
+[node name="RigidBody3D" type="RigidBody3D" unique_id=1541920363]
+script = ExtResource("1_jbd7x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=556895898]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+shape = SubResource("BoxShape3D_1iysx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=499089979]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 0)
+mesh = SubResource("BoxMesh_cjxiv")
